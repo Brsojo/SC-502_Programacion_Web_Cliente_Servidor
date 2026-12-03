@@ -1,0 +1,24 @@
+{
+  "name": "sc-502_programacion_web_cliente_servidor",
+  "version": "1.0.0",
+  "description": "Este repo está destinado para el proyecto de la materia sc-502_Programacion_Web_Cliente_Servidor",
+  "main": "index.js",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Brsojo/SC-502_Programacion_Web_Cliente_Servidor.git"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "commonjs",
+  "bugs": {
+    "url": "https://github.com/Brsojo/SC-502_Programacion_Web_Cliente_Servidor/issues"
+  },
+  "homepage": "https://github.com/Brsojo/SC-502_Programacion_Web_Cliente_Servidor#readme",
+  "dependencies": {
+    "express": "^5.3.0"
+  }
+}

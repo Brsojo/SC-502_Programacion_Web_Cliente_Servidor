@@ -1,0 +1,123 @@
+[
+  {
+    "idProducto": 1,
+    "idCategoria": 1,
+    "idColeccion": 1,
+    "nombre": "Collar Isolde",
+    "descripcion": "Collar con orquídea encapsulada en resina",
+    "precio": 9500,
+    "existencias": 1,
+    "rutaImagen": "/imagenes/isolde.jpeg",
+    "activo": true
+  },
+  {
+    "idProducto": 2,
+    "idCategoria": 1,
+    "idColeccion": 1,
+    "nombre": "Collar Guaria ",
+    "descripcion": "Dije con Guaria morada preservada en resina UV",
+    "precio": 11500,
+    "existencias": 2,
+    "rutaImagen": "/imagenes/guaria.jpeg",
+    "activo": true
+  },
+  {
+    "idProducto": 3,
+    "idCategoria": 1,
+    "idColeccion": 1,
+    "nombre": "Collar Ada",
+    "descripcion": "Collar de orquídea real encapsulada resina UV",
+    "precio": 10200,
+    "existencias": 3,
+    "rutaImagen": "/imagenes/ada.jpeg",
+    "activo": true
+  },
+  {
+    "idProducto": 4,
+    "idCategoria": 1,
+    "idColeccion": 1,
+    "nombre": "Collar Ambar",
+    "descripcion": "Collar con ala de mariposa Monarca resina UV",
+    "precio": 12400,
+    "existencias": 1,
+    "rutaImagen": "/imagenes/ambar.jpeg",
+    "activo": true
+  },
+  {
+    "idProducto": 5,
+    "idCategoria": 1,
+    "idColeccion": 1,
+    "nombre": "Collar Iride",
+    "descripcion": "Dije con Ala de mariposa Morpho encapsulada en resina UV",
+    "precio": 10800,
+    "existencias": 4,
+    "rutaImagen": "/imagenes/iride.jpeg",
+    "activo": true
+  },
+  {
+    "idProducto": 6,
+    "idCategoria": 1,
+    "idColeccion": 1,
+    "nombre": "Collar Liryo",
+    "descripcion": "Collar con orquídea blanca encapsulada en resina UV",
+    "precio": 9800,
+    "existencias": 2,
+    "rutaImagen": "/imagenes/liryo.jpeg",
+    "activo": true
+  },
+  {
+    "idProducto": 7,
+    "idCategoria": 1,
+    "idColeccion": 1,
+    "nombre": "Collar Lunaris",
+    "descripcion": "Dije con orquídea púrpura natural preservada en resina UV",
+    "precio": 11900,
+    "existencias": 1,
+    "rutaImagen": "/imagenes/Lunaris.jpeg",
+    "activo": true
+  },
+  {
+    "idProducto": 8,
+    "idCategoria": 1,
+    "idColeccion": 1,
+    "nombre": "Collar Noa",
+    "descripcion": "Collar con cadena dorada y orquídea semi púrpura real encapsulada en resina UV",
+    "precio": 12800,
+    "existencias": 2,
+    "rutaImagen": "/imagenes/noa.jpeg",
+    "activo": true
+  },
+  {
+    "idProducto": 9,
+    "idCategoria": 1,
+    "idColeccion": 1,
+    "nombre": "Collar Ondina",
+    "descripcion": "Dije con gran orquídea color ambar preservada en resina UV",
+    "precio": 10500,
+    "existencias": 3,
+    "rutaImagen": "/imagenes/ondina.jpeg",
+    "activo": true
+  },
+  {
+    "idProducto": 10,
+    "idCategoria": 1,
+    "idColeccion": 1,
+    "nombre": "Collar Magenta",
+    "descripcion": "Collar con orquídea magenta real encapsulada en resina UV",
+    "precio": 11200,
+    "existencias": 2,
+    "rutaImagen": "/imagenes/magenta.jpeg",
+    "activo": true
+  },
+  {
+    "idProducto": 11,
+    "idCategoria": 1,
+    "idColeccion": 1,
+    "nombre": "Collar Caliope",
+    "descripcion": "Dije con orquídea blanca natural y perla cultivada preservadas en resina UV",
+    "precio": 11600,
+    "existencias": 1,
+    "rutaImagen": "/imagenes/caliope.jpeg",
+    "activo": true
+  }
+]
