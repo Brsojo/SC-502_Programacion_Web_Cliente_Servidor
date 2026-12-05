@@ -98,7 +98,7 @@ app.get("/api/productos/:id", async (req, res, next) => {
   }
 });
 
-app.post("/api/productos", requiereAdmin, async (req, res, next) => {
+app.post("/api/productos", async (req, res, next) => {
   try {
     const {
       idCategoria,
@@ -148,7 +148,7 @@ app.post("/api/productos", requiereAdmin, async (req, res, next) => {
   }
 });
 
-app.put("/api/productos/:id", requiereAdmin, async (req, res, next) => {
+app.put("/api/productos/:id", async (req, res, next) => {
   try {
     const idProductoActualizar = Number(req.params.id);
     const {
@@ -201,7 +201,7 @@ app.put("/api/productos/:id", requiereAdmin, async (req, res, next) => {
   }
 });
 
-app.delete("/api/productos/:id", requiereAdmin, async (req, res, next) => {
+app.delete("/api/productos/:id", async (req, res, next) => {
   try {
     const idProductoEliminar = Number(req.params.id);
     const listaProductos = await leerProductos();
@@ -313,7 +313,7 @@ app.get("/api/colecciones/:id", async (req, res, next) => {
   }
 });
 //el post:
-app.post("/api/colecciones", requiereAdmin, async (req, res, next) => {
+app.post("/api/colecciones", async (req, res, next) => {
 
   try {
 
@@ -377,7 +377,7 @@ app.post("/api/colecciones", requiereAdmin, async (req, res, next) => {
 });
 
 //deletee
-app.delete("/api/colecciones/:id", requiereAdmin, async (req, res, next) => {
+app.delete("/api/colecciones/:id", async (req, res, next) => {
 
   try {
 
@@ -422,7 +422,7 @@ app.delete("/api/colecciones/:id", requiereAdmin, async (req, res, next) => {
 
 });
 // editar:
-app.put("/api/colecciones/:id", requiereAdmin, async (req, res, next) => {
+app.put("/api/colecciones/:id", async (req, res, next) => {
 
     try {
 
