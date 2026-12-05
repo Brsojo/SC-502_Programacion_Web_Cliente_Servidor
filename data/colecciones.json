@@ -1,0 +1,14 @@
+[
+    {
+        "idColeccion": 1,
+        "nombre": "Colección Especial",
+        "descripcion": "Flores encapsuladas en resina",
+        "rutaImagen": "./imagenes/reducción-logo-color-principal.png"
+    },
+    {
+        "idColeccion": 2,
+        "nombre": "Colección de Temporada",
+        "descripcion": "Flores encapsuladas en resina",
+        "rutaImagen": "./imagenes/reducción-logo-color-principal.png"
+    }
+]

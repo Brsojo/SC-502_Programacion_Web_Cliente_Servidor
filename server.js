@@ -8,6 +8,15 @@ const puertoServidor = 3000;
 const rutaCarpetaEstatica = __dirname;
 const rutaArchivoProductos = path.join(__dirname, "data", "productos.json");
 
+//colecciones:
+const rutaArchivoColecciones = path.join(
+    __dirname,
+    "data",
+    "colecciones.json"
+);
+
+
+
 app.use(express.json());
 app.use(express.static(rutaCarpetaEstatica));
 
@@ -202,6 +211,264 @@ app.delete("/api/productos/:id", async (req, res, next) => {
     next(errorPeticion);
   }
 });
+//colecciones:
+
+async function leerColecciones() {
+
+    try {
+
+        const contenidoJson = await fs.readFile(
+            rutaArchivoColecciones,
+            "utf8"
+        );
+
+        return JSON.parse(contenidoJson);
+
+    } catch (errorLectura) {
+
+        if (errorLectura.code === "ENOENT") {
+
+            await fs.mkdir(
+                path.dirname(rutaArchivoColecciones),
+                { recursive: true }
+            );
+
+            await fs.writeFile(
+                rutaArchivoColecciones,
+                "[]",
+                "utf8"
+            );
+
+            return [];
+
+        }
+
+        throw errorLectura;
+
+    }
+
+}
+
+async function guardarColecciones(listaColecciones) {
+
+    await fs.mkdir(
+        path.dirname(rutaArchivoColecciones),
+        { recursive: true }
+    );
+
+    await fs.writeFile(
+
+        rutaArchivoColecciones,
+
+        JSON.stringify(
+            listaColecciones,
+            null,
+            2
+        ),
+
+        "utf8"
+
+    );
+
+}
+
+app.get("/api/colecciones", async (req, res, next) => {
+  try {
+
+    const listaColecciones = await leerColecciones();
+
+    res.json(listaColecciones);
+
+  } catch (errorPeticion) {
+    next(errorPeticion);
+  }
+});
+
+// get por ID:
+app.get("/api/colecciones/:id", async (req, res, next) => {
+  try {
+    const idColeccionBuscada = Number(req.params.id);
+    const listaColecciones = await leerColecciones();
+    const coleccionEncontrada =
+      listaColecciones.find(
+        (coleccionItem) =>
+          coleccionItem.idColeccion === idColeccionBuscada
+      );
+    if (!coleccionEncontrada) {
+      return res.status(404).json({
+        error: "Colección no encontrada"
+      });
+    }
+    res.json(coleccionEncontrada);
+  } catch (errorPeticion) {
+    next(errorPeticion);
+  }
+});
+//el post:
+app.post("/api/colecciones", async (req, res, next) => {
+
+  try {
+
+    const {
+      nombre,
+      descripcion,
+      rutaImagen = null
+    } = req.body;
+
+    if (
+      typeof nombre !== "string" ||
+      !nombre.trim()
+    ) {
+      return res.status(400).json({
+        error: "El nombre es obligatorio"
+      });
+    }
+
+    const listaColecciones =
+      await leerColecciones();
+
+    const mayorIdExistente =
+      listaColecciones.length
+        ? Math.max(
+          ...listaColecciones.map(
+            (coleccionItem) =>
+              coleccionItem.idColeccion
+          )
+        )
+        : 0;
+
+    const nuevaColeccion = {
+
+      idColeccion:
+        mayorIdExistente + 1,
+
+      nombre: nombre.trim(),
+
+      descripcion:
+        descripcion?.trim() || "",
+
+      rutaImagen
+
+    };
+
+    listaColecciones.push(
+      nuevaColeccion
+    );
+
+    await guardarColecciones(
+      listaColecciones
+    );
+
+    res.status(201).json(
+      nuevaColeccion
+    );
+
+  } catch (errorPeticion) {
+    next(errorPeticion);
+  }
+});
+
+//deletee
+app.delete("/api/colecciones/:id", async (req, res, next) => {
+
+  try {
+
+    const idColeccionEliminar =
+      Number(req.params.id);
+
+    const listaColecciones =
+      await leerColecciones();
+
+    const coleccionesRestantes =
+      listaColecciones.filter(
+        (coleccionItem) =>
+          coleccionItem.idColeccion !==
+          idColeccionEliminar
+      );
+
+    if (
+      coleccionesRestantes.length ===
+      listaColecciones.length
+    ) {
+
+      return res.status(404).json({
+        error: "Colección no encontrada"
+      });
+
+    }
+
+    await guardarColecciones(
+      coleccionesRestantes
+    );
+
+    res.json({
+      mensaje:
+        "Colección eliminada correctamente"
+    });
+
+  } catch (errorPeticion) {
+
+    next(errorPeticion);
+
+  }
+
+});
+// editar:
+app.put("/api/colecciones/:id", async (req, res, next) => {
+
+    try {
+
+        const idColeccionActualizar = Number(req.params.id);
+
+        const {
+            nombre,
+            descripcion,
+            rutaImagen = null
+        } = req.body;
+
+        const listaColecciones = await leerColecciones();
+
+        const indiceColeccion = listaColecciones.findIndex(
+            (coleccionItem) =>
+                coleccionItem.idColeccion === idColeccionActualizar
+        );
+
+        if (indiceColeccion === -1) {
+            return res.status(404).json({
+                error: "Colección no encontrada"
+            });
+        }
+
+        if (
+            typeof nombre !== "string" ||
+            !nombre.trim()
+        ) {
+            return res.status(400).json({
+                error: "Debe enviar un nombre válido"
+            });
+        }
+        listaColecciones[indiceColeccion] = {
+            idColeccion: idColeccionActualizar,
+            nombre: nombre.trim(),
+            descripcion:
+                typeof descripcion === "string"
+                    ? descripcion.trim()
+                    : "",
+            rutaImagen
+        };
+        await guardarColecciones(listaColecciones);
+        res.json(listaColecciones[indiceColeccion]);
+    } catch (errorPeticion) {
+        next(errorPeticion);
+    }
+});
+
+
+
+
+
+
+
 
 app.use((errorServidor, req, res, next) => {
   console.error("Error en el servidor:", errorServidor);
