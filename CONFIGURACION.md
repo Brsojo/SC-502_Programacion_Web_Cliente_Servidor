@@ -1,70 +1,51 @@
-# Configuración de Bosque de Náyades
+# Configuración del proyecto Bosque de Náyades
 
 ## Requisitos
 
-- Node.js
-- XAMPP o MySQL
-- Visual Studio Code
+- Node.js.
+- npm.
+- Visual Studio Code.
 
 ## Instalación
 
-1. Ejecutar npm install.
-2. Iniciar MySQL.
-3. Ejecutar el archivo base_datos.sql en phpMyAdmin.
-4. Configurar las variables de conexión en PowerShell.
+Abrir una terminal en la carpeta del proyecto y ejecutar:
 
-```powershell
-$env:DB_HOST = "localhost"
-$env:DB_PORT = "3307"
-$env:DB_USER = "root"
-$env:DB_PASSWORD = ""
-$env:DB_NAME = "bosque_nayades"
+```bash
+npm install
 ```
 
-El puerto y la contraseña deben ajustarse según la configuración de MySQL de cada integrante.
+## Iniciar el servidor
 
-## Administrador
+Desde la terminal ejecutar:
 
-Configurar la variable ADMIN_PASSWORD con una contraseña propia.
-
-## Ejecutar el proyecto
-
-```powershell
+```bash
 node server.js
 ```
 
-Abrir http://localhost:3000.
+Ingresar desde el navegador a:
 
-## Funcionalidades implementadas
+http://localhost:3000
 
-- Registro de usuarios en MySQL.
-- Inicio y cierre de sesión.
-- Protección de contraseñas.
-- Roles de cliente y administrador.
-- Restricción de operaciones administrativas.
-- Compatibilidad con contraseñas registradas anteriormente.
 
-## Usuarios de prueba
+## Acceso como cliente
 
-### Cliente
+El cliente debe registrarse desde la página web y posteriormente iniciar sesión con sus credenciales.
 
-- Usuario: anaprueba
-- Contraseña: Prueba123
-- Rol: cliente
+## Acceso como administrador
 
-### Administrador
-
-- Usuario: admin
-- Contraseña de prueba: Admin12345
-- Rol: administrador
-
-Para habilitar el administrador, ejecutar en PowerShell:
+Antes de iniciar el servidor, configurar la contraseña del administrador desde PowerShell:
 
 ```powershell
-$env:ADMIN_PASSWORD = "Admin12345"
+$env:ADMIN_PASSWORD = "ContraseñaElegida"
 node server.js
 ```
 
-### Importante
+El nombre de usuario del administrador es `admin`.
 
-El usuario anaprueba se crea automáticamente al ejecutar el archivo base_datos.sql. Su contraseña de prueba es Prueba123.
+## Seguridad
+
+- Las contraseñas de los clientes se almacenan mediante hash y salt.
+- El sistema permite iniciar y cerrar sesión.
+- Los usuarios registrados tienen asignado el rol de cliente.
+- Solamente el administrador puede agregar, modificar y eliminar productos y colecciones.
+- Se bloquea el acceso directo a los archivos privados de almacenamiento.
