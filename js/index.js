@@ -1,3 +1,4 @@
+function escaparHtml(valor) { return String(valor ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c])); }
 const cantidadPiezasDestacadas = 5;
 const imagenRespaldoDestacados =
   "https://placehold.co/500x625/F7F3EA/1F3B2C?text=Bosque+de+N%C3%A1yades";
@@ -36,14 +37,14 @@ function renderizarPiezasDestacadas(listaProductos) {
           <div class="card h-100">
             <img
               class="card-img-top"
-              src="${rutaImagenFinal}"
-              alt="${piezaActual.nombre}"
+              src="${escaparHtml(rutaImagenFinal)}"
+              alt="${escaparHtml(piezaActual.nombre)}"
               style="aspect-ratio:4/5; object-fit:cover;"
               onerror="this.onerror=null; this.src='${imagenRespaldoDestacados}';"
             />
             <div class="card-body d-flex flex-column">
               <div class="text-uppercase small text-success mb-1">${etiquetaColeccion}</div>
-              <h5 class="card-title mb-1">${piezaActual.nombre}</h5>
+              <h5 class="card-title mb-1">${escaparHtml(piezaActual.nombre)}</h5>
               <p class="fw-semibold mt-auto mb-2">${formatearPrecioDestacado(piezaActual.precio)}</p>
               <a class="btn btn-primary btn-sm" href="./detalleProducto.html?id=${piezaActual.idProducto}">
                 Ver detalle
