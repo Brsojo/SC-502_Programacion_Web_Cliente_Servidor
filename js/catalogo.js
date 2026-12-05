@@ -127,6 +127,21 @@ function configurarEventosCatalogo() {
 }
 
 async function inicializarCatalogo() {
+  try {
+    const respuesta = await fetch('/api/colecciones');
+    if (!respuesta.ok) throw new Error('No se pudieron cargar las colecciones');
+    const colecciones = await respuesta.json();
+    const barra = document.getElementById('barraFiltros');
+    barra.querySelectorAll('[data-coleccion]').forEach(b => b.remove());
+    for (const coleccion of colecciones) {
+      const boton = document.createElement('button');
+      boton.type = 'button'; boton.className = 'btn btn-sm btn-outline-secondary';
+      boton.id = 'filtroDinamico' + coleccion.idColeccion;
+      boton.textContent = coleccion.nombre;
+      boton.onclick = () => { coleccionActiva = coleccion.idColeccion; actualizarBotonesFiltro(boton.id); renderizarCatalogo(); };
+      barra.appendChild(boton);
+    }
+  } catch (error) { console.error(error); }
   configurarEventosCatalogo();
 
   try {

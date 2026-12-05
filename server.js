@@ -8,7 +8,6 @@ const puertoServidor = 3000;
 const rutaCarpetaEstatica = __dirname;
 const rutaArchivoProductos = path.join(__dirname, "data", "productos.json");
 
-//colecciones:
 const rutaArchivoColecciones = path.join(
     __dirname,
     "data",
@@ -18,7 +17,16 @@ const rutaArchivoColecciones = path.join(
 
 
 app.use(express.json());
+
+app.use((req, res, next) => {
+  const ruta = decodeURIComponent(req.path);
+  if (!/^\/(?:[^/]+\.html|(?:js|css|imagenes)\/.*)?$/i.test(ruta) && !ruta.startsWith('/api/')) return res.sendStatus(404);
+  if (ruta.split('/').some(p => p === '..' || p.startsWith('.'))) return res.sendStatus(404);
+  next();
+});
 app.use(express.static(rutaCarpetaEstatica));
+const { instalarRoles, requiereAdmin } = require('./rolesServidor');
+instalarRoles(app);
 
 async function leerProductos() {
   try {

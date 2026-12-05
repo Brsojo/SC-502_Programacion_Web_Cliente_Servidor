@@ -1,3 +1,5 @@
+function escaparHtml(valor) { return String(valor ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c])); }
+
 document.addEventListener("DOMContentLoaded", cargarProductosColeccion);
 
 const estadoVacio = document.getElementById("estadoVacio");
@@ -78,19 +80,19 @@ async function cargarProductosColeccion() {
 
                         <img
                             class="card-img-top"
-                            src="${producto.rutaImagen}"
-                            alt="${producto.nombre}"
+                            src="${escaparHtml(producto.rutaImagen)}"
+                            alt="${escaparHtml(producto.nombre)}"
                             style="aspect-ratio:4/5; object-fit:cover;"
                         >
 
                         <div class="card-body">
 
                             <h5 class="card-title">
-                                ${producto.nombre}
+                                ${escaparHtml(producto.nombre)}
                             </h5>
 
                             <p class="card-text text-muted small">
-                                ${producto.descripcion}
+                                ${escaparHtml(producto.descripcion)}
                             </p>
 
                             <div class="d-flex justify-content-between align-items-center">

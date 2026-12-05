@@ -92,6 +92,8 @@
     </section>
 
     <main class="container py-5">
+        <div class="mb-4 text-end d-none" data-admin><button class="btn btn-success" data-bs-toggle="modal" data-bs-target="#modalCrear"><i class="fa-solid fa-plus"></i> Agregar colección</button></div>
+<div class="modal fade" id="modalCrear" tabindex="-1" aria-label="Agregar colección"><div class="modal-dialog"><div class="modal-content"><form id="formCrear" data-api="/api/colecciones"><div class="modal-header"><h4 class="modal-title">Agregar colección</h4><button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Cerrar"></button></div><div class="modal-body"><label class="form-label mt-2" for="nuevo-nombre">Nombre</label><input class="form-control" id="nuevo-nombre" name="nombre" type="text" required><label class="form-label mt-2" for="nuevo-descripcion">Descripción</label><input class="form-control" id="nuevo-descripcion" name="descripcion" type="text" required><label class="form-label mt-2" for="nuevo-rutaImagen">Ruta de imagen</label><input class="form-control" id="nuevo-rutaImagen" name="rutaImagen" type="text" ><p class="text-danger mt-2" id="errorCrear" role="alert"></p></div><div class="modal-footer"><button type="submit" class="btn btn-success">Guardar</button></div></form></div></div></div>
         <div id="contenedorColecciones" class="row g-4"></div>
         <!-- 
         <div class="row g-4">
@@ -180,6 +182,7 @@
         </div>
     </footer>
 
+<script src="/js/roles.js" defer></script>0
 </body>
 
 </html>

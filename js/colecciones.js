@@ -1,3 +1,4 @@
+function escaparHtml(valor) { return String(valor ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c])); }
 
 document.addEventListener("DOMContentLoaded", cargarColecciones);
 
@@ -18,15 +19,15 @@ async function cargarColecciones() {
                        href="detalleColeccion.html?id=${coleccion.idColeccion}">
                         <img
                             class="card-img-top"
-                            src="${coleccion.rutaImagen}"
+                            src="${escaparHtml(coleccion.rutaImagen)}"
                             style="aspect-ratio:4/3; object-fit:cover;"
                         >
                         <div class="card-body">
                             <h4 class="card-title">
-                                ${coleccion.nombre}
+                                ${escaparHtml(coleccion.nombre)}
                             </h4>
                             <p class="text-muted mb-0">
-                                ${coleccion.descripcion}
+                                ${escaparHtml(coleccion.descripcion)}
                             </p>
                         </div>
                     </a>
