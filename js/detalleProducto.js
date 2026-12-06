@@ -10,7 +10,30 @@ function resolverRutaCatalogo() {
     : "./catalogo.html";
 }
 
+let productoDetalleActual = null;
+
+function configurarAgregarCarrito() {
+  const formAgregarCarrito = document.getElementById("formAgregarCarritoDetalle");
+  const mensajeAgregado = document.getElementById("mensajeAgregadoCarrito");
+  if (!formAgregarCarrito) return;
+
+  formAgregarCarrito.addEventListener("submit", (eventoEnvio) => {
+    eventoEnvio.preventDefault();
+    if (!productoDetalleActual) return;
+
+    const inputCantidad = document.getElementById("cantidad");
+    agregarAlCarrito(
+      productoDetalleActual.idProducto,
+      inputCantidad ? inputCantidad.value : 1,
+      productoDetalleActual.existencias
+    );
+
+    if (mensajeAgregado) mensajeAgregado.classList.remove("d-none");
+  });
+}
+
 function pintarProductoDetalle(productoDetalle) {
+  productoDetalleActual = productoDetalle;
   const elementoImagen = document.getElementById("imagenProductoDetalle");
   const elementoCategoria = document.getElementById("categoriaProductoDetalle");
   const elementoNombre = document.getElementById("nombreProductoDetalle");
@@ -85,6 +108,7 @@ function pintarProductoDetalle(productoDetalle) {
 }
 
 async function inicializarDetalleProducto() {
+  configurarAgregarCarrito();
   const parametrosConsulta = new URLSearchParams(window.location.search);
   const idProductoUrl = parametrosConsulta.get("id");
   const elementoNombre = document.getElementById("nombreProductoDetalle");

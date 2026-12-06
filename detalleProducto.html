@@ -127,6 +127,11 @@
                         </button>
                     </form>
 
+                    <div id="mensajeAgregadoCarrito" class="w-100 order-last small text-success d-none">
+                        <i class="fa-solid fa-check"></i> Agregado al carrito.
+                        <a href="./carrito.html">Ver carrito</a>
+                    </div>
+
                     <form id="formFavoritoDetalle" method="post" action="#">
                         <input id="inputIdProductoFavorito" type="hidden" name="idProducto" />
                         <input type="hidden" name="origen" value="detalle" />
@@ -203,6 +208,7 @@
             </div>
     </footer>
 
+    <script src="./js/carrito.js"></script>
     <script src="./js/detalleProducto.js"></script>
 
 <script src="/js/roles.js" defer></script>
