@@ -119,5 +119,16 @@
     "existencias": 1,
     "rutaImagen": "/imagenes/caliope.jpeg",
     "activo": true
+  },
+  {
+    "idProducto": 12,
+    "idCategoria": 2,
+    "idColeccion": 2,
+    "nombre": "productoPrueba",
+    "descripcion": "aaa",
+    "precio": 1000,
+    "existencias": 1,
+    "rutaImagen": "",
+    "activo": true
   }
 ]

@@ -55,6 +55,7 @@ function instalarRoles(app) {
     });
     cola = tarea.catch(() => { }); await tarea;
   });
+  
   app.post('/api/login', async (req, res) => {
     const { username, password } = req.body || {};
     if (typeof username !== 'string' || typeof password !== 'string' || password.length > 512) return res.sendStatus(400);
