@@ -1,0 +1,12 @@
+[
+  {
+    "username": "pruebaproy",
+    "nombre": "Prueba",
+    "apellidos": "proyecto",
+    "correo": "PruebaProy@gmail.com",
+    "telefono": "88985405",
+    "salt": "55df2b3804d0748dfcaa2422273139ac",
+    "hash": "cab00b8671a7f16ba5c99c140c7ed8d77518544d960602b048cca86bc4c40f8fa88b092daf84dc2fdd43a551b92103ba072e1cb71adf9b4cf3cf254b211b196e",
+    "rol": "cliente"
+  }
+]
