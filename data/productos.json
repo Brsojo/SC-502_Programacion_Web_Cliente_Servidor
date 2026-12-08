@@ -100,8 +100,8 @@
   },
   {
     "idProducto": 10,
-    "idCategoria": 1,
-    "idColeccion": 1,
+    "idCategoria": 2,
+    "idColeccion": 2,
     "nombre": "Collar Magenta",
     "descripcion": "Collar con orquídea magenta real encapsulada en resina UV",
     "precio": 11200,
@@ -111,8 +111,8 @@
   },
   {
     "idProducto": 11,
-    "idCategoria": 1,
-    "idColeccion": 1,
+    "idCategoria": 2,
+    "idColeccion": 2,
     "nombre": "Collar Caliope",
     "descripcion": "Dije con orquídea blanca natural y perla cultivada preservadas en resina UV",
     "precio": 11600,

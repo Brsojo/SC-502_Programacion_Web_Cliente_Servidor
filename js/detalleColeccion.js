@@ -12,6 +12,8 @@ async function cargarProductosColeccion() {
         const parametros = new URLSearchParams(window.location.search);
         const idColeccion = parametros.get("id");
 
+        console.log("ID recibido:", idColeccion);
+
         // Obtener el nombre de la colección
         const respuestaColecciones = await fetch(
             "/api/colecciones"
