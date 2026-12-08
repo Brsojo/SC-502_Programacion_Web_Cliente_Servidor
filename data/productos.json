@@ -2,7 +2,7 @@
   {
     "idProducto": 1,
     "idCategoria": 1,
-    "idColeccion": 1,
+    "idColeccion": 2,
     "nombre": "Collar Isolde",
     "descripcion": "Collar con orquídea encapsulada en resina",
     "precio": 9500,
@@ -13,7 +13,7 @@
   {
     "idProducto": 2,
     "idCategoria": 1,
-    "idColeccion": 1,
+    "idColeccion": 2,
     "nombre": "Collar Guaria ",
     "descripcion": "Dije con Guaria morada preservada en resina UV",
     "precio": 11500,
@@ -24,7 +24,7 @@
   {
     "idProducto": 3,
     "idCategoria": 1,
-    "idColeccion": 1,
+    "idColeccion": 2,
     "nombre": "Collar Ada",
     "descripcion": "Collar de orquídea real encapsulada resina UV",
     "precio": 10200,
@@ -35,7 +35,7 @@
   {
     "idProducto": 4,
     "idCategoria": 1,
-    "idColeccion": 1,
+    "idColeccion": 2,
     "nombre": "Collar Ambar",
     "descripcion": "Collar con ala de mariposa Monarca resina UV",
     "precio": 12400,
@@ -46,7 +46,7 @@
   {
     "idProducto": 5,
     "idCategoria": 1,
-    "idColeccion": 1,
+    "idColeccion": 2,
     "nombre": "Collar Iride",
     "descripcion": "Dije con Ala de mariposa Morpho encapsulada en resina UV",
     "precio": 10800,
@@ -57,7 +57,7 @@
   {
     "idProducto": 6,
     "idCategoria": 1,
-    "idColeccion": 1,
+    "idColeccion": 2,
     "nombre": "Collar Liryo",
     "descripcion": "Collar con orquídea blanca encapsulada en resina UV",
     "precio": 9800,
@@ -68,7 +68,7 @@
   {
     "idProducto": 7,
     "idCategoria": 1,
-    "idColeccion": 1,
+    "idColeccion": 2,
     "nombre": "Collar Lunaris",
     "descripcion": "Dije con orquídea púrpura natural preservada en resina UV",
     "precio": 11900,
@@ -79,7 +79,7 @@
   {
     "idProducto": 8,
     "idCategoria": 1,
-    "idColeccion": 1,
+    "idColeccion": 2,
     "nombre": "Collar Noa",
     "descripcion": "Collar con cadena dorada y orquídea semi púrpura real encapsulada en resina UV",
     "precio": 12800,
@@ -90,7 +90,7 @@
   {
     "idProducto": 9,
     "idCategoria": 1,
-    "idColeccion": 1,
+    "idColeccion": 2,
     "nombre": "Collar Ondina",
     "descripcion": "Dije con gran orquídea color ambar preservada en resina UV",
     "precio": 10500,
@@ -121,14 +121,36 @@
     "activo": true
   },
   {
-    "idProducto": 12,
+    "idProducto": 13,
     "idCategoria": 2,
-    "idColeccion": 2,
-    "nombre": "productoPrueba",
-    "descripcion": "aaa",
-    "precio": 1000,
+    "idColeccion": 1,
+    "nombre": "Anillo Flor",
+    "descripcion": "Anillo en acero inoxidable con forma de flor",
+    "precio": 3500,
     "existencias": 1,
-    "rutaImagen": "",
+    "rutaImagen": "/imagenes/flor.jpeg",
+    "activo": true
+  },
+  {
+    "idProducto": 14,
+    "idCategoria": 2,
+    "idColeccion": 1,
+    "nombre": "Anillo cangrejo",
+    "descripcion": "Anillo dorado en acero inoxidable con forma de cangrejo",
+    "precio": 4000,
+    "existencias": 1,
+    "rutaImagen": "/imagenes/estrellas.jpeg",
+    "activo": true
+  },
+  {
+    "idProducto": 15,
+    "idCategoria": 3,
+    "idColeccion": 1,
+    "nombre": "Aretes estrella",
+    "descripcion": "Aretes en acero inoxidable con estrellas",
+    "precio": 2500,
+    "existencias": 1,
+    "rutaImagen": "/imagenes/cangrejo.jpeg",
     "activo": true
   }
 ]

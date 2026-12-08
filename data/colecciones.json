@@ -3,7 +3,7 @@
         "idColeccion": 1,
         "nombre": "Colección Especial",
         "descripcion": "Flores encapsuladas en resina",
-        "rutaImagen": "./imagenes/reducción-logo-color-principal.png"
+        "rutaImagen": "./imagenes/coleccionEspecial.jpeg"
     },
     {
         "idColeccion": 2,
